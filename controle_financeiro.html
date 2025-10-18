@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controle Financeiro</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet' />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- LINK PARA GERAR PDF -->
+
+</head>
+
+<body>
+    <main>
+        <div class="divTitulo">
+            <h2>Resumo Financeiro</h2>
+
+            <div class="dataDiaAtual"></div>
+
+            <div class="divResumo">
+                <div>
+                    Entrada: R$ <span class="incomes">0,00</span>
+                </div>
+                <div>
+                    Saídas: R$ <span class="expenses">0,00</span>
+                </div>
+                <div>
+                    Total: R$ <span class="total">0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="divTitulo">
+            <h2>Controle Financeiro</h2>
+            <p>Adicione seus itens financeiros abaixo:</p>
+
+            <div class="divFiltro">
+                <label for="filtroData">Filtrar por data:</label>
+                <input type="date" id="filtroData" />
+
+                <label for="filtro">Filtrar por tipo:</label>
+                <select id="filtro">
+                    <option value="todos">Todos</option>
+                    <option value="entrada">Entrada</option>
+                    <option value="saida">Saída</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="novoItem">
+            <div class="divDesc">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" placeholder="Descrição do item" />
+            </div>
+            <div class="divAmount">
+                <label for="valor">Valor</label>
+                <input type="number" id="valor" placeholder="Valor do item" />
+            </div>
+            <div class="divType">
+                <label for="tipo">Tipo</label>
+                <select id="tipo">
+                    <option value="entrada">Entrada</option>
+                    <option value="saida">Saída</option>
+                </select>
+            </div>
+            <div class="divDate">
+                <label for="data">Data</label>
+                <input type="date" id="data" />
+            </div>
+            <button id="adicionar">Adicionar</button>
+        </div>
+
+        <div class="divTabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th class="colunaValor">Valor</th>
+                        <th class="colunaTipo">Tipo</th>
+                        <th>Data</th>
+                        <th class="colunaAcao"></th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaItens"></tbody>
+            </table>
+        </div>
+        <div class="acoes-impressao">
+            <button id="btnImprimir">Imprimir</button>
+            <button onclick="gerarPDF()">Gerar PDF</button>
+        </div>
+
+    </main>
+
+    <!-- Modal de Edição -->
+    <div id="modalEditar" class="modal">
+        <div class="modal-content">
+            <h3>Editar Lançamento</h3>
+            <form class="modal-form">
+                <label for="editDescricao">Descrição</label>
+                <input type="text" id="editDescricao" />
+
+                <label for="editValor">Valor</label>
+                <input type="number" id="editValor" />
+
+                <label for="editTipo">Tipo</label>
+                <select id="editTipo">
+                    <option value="entrada">Entrada</option>
+                    <option value="saida">Saída</option>
+                </select>
+
+                <label for="editData">Data</label>
+                <input type="date" id="editData" />
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelar">Cancelar</button>
+                    <button type="button" id="btnSalvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
